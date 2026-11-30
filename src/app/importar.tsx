@@ -1,4 +1,3 @@
-/** Folha de importar: colar da área de transferência ou abrir um .txt. */
 import * as Clipboard from 'expo-clipboard';
 import * as DocumentPicker from 'expo-document-picker';
 import { File } from 'expo-file-system';

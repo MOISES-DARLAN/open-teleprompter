@@ -1,11 +1,3 @@
-/**
- * Gravação: câmera frontal + roteiro por cima.
- * Etapas: permissão → contagem 3-2-1 → gravando → salvando → salvo.
- * Dois modos de o texto andar:
- *  - Voz: o reconhecimento offline ouve a fala e o Acompanhador leva a linha-guia até a palavra dita.
- *  - Automático: rola numa velocidade ajustável (Ciclo 1).
- * O texto fica só na tela; o vídeo gravado sai limpo.
- */
 import { CameraView, useCameraPermissions, useMicrophonePermissions } from 'expo-camera';
 import * as Haptics from 'expo-haptics';
 import { useKeepAwake } from 'expo-keep-awake';
@@ -45,7 +37,6 @@ export default function Gravar() {
 
   const [permCam, pedirCam] = useCameraPermissions();
   const [permMic, pedirMic] = useMicrophonePermissions();
-  // No navegador (só para testar) a câmera é opcional.
   const permissoesOk = WEB || (!!permCam?.granted && !!permMic?.granted);
   const voz = useVozOffline();
 
@@ -65,7 +56,6 @@ export default function Gravar() {
   const montado = useRef(true);
   useEffect(() => () => { montado.current = false; }, []);
 
-  // Voz indisponível neste aparelho: fica no Automático.
   useEffect(() => {
     if (voz.estado === 'indisponivel' && modo === 'voz') {
       setModo('auto');
@@ -73,10 +63,9 @@ export default function Gravar() {
     }
   }, [voz.estado, modo]);
 
-  // ---- medidas do texto ----
   const linha = aj.fonte * 1.4;
   const topoBarra = ins.top + 12;
-  const guiaY = topoBarra + 52 + linha; // uma linha já lida fica visível acima da guia
+  const guiaY = topoBarra + 52 + linha;
   const altPainel = Math.max(guiaY + linha * 4, altTela * 0.47);
   const [altTexto, setAltTexto] = useState(0);
   const [linhas, setLinhas] = useState<Linha[]>([]);
@@ -95,24 +84,20 @@ export default function Gravar() {
     );
   };
 
-  // ---- acompanhamento pela voz ----
   const acomp = useMemo(() => new Acompanhador(texto), [texto]);
   const [posVoz, setPosVoz] = useState(0);
 
-  /** translateY que põe a linha do caractere `c` na guia. */
   const yDoCaractere = useCallback(
     (c: number) => {
       if (linhas.length) {
         const l = linhas.find((x) => c < x.fim) ?? linhas[linhas.length - 1];
         return -l.y;
       }
-      // navegador não mede linhas: estimativa proporcional
       return texto.length ? -Math.floor((c / texto.length) * altTexto / linha) * linha : 0;
     },
     [linhas, texto.length, altTexto, linha],
   );
 
-  /** Palavra que está na linha-guia quando o texto está em `y`. */
   const palavraNoY = useCallback(
     (y: number) => {
       let c = 0;
@@ -128,10 +113,9 @@ export default function Gravar() {
     [linhas, altTexto, texto.length, acomp],
   );
 
-  // ---- rolagem ----
   const y = useRef(new Animated.Value(0)).current;
-  const pos = useRef(0); // posição na última parada
-  const marco = useRef({ pos: 0, t: 0, px: 0, rodando: false }); // estima a posição sem ler o valor nativo
+  const pos = useRef(0);
+  const marco = useRef({ pos: 0, t: 0, px: 0, rodando: false });
   const posAgora = () => {
     const m = marco.current;
     if (!m.rodando) return pos.current;
@@ -144,7 +128,6 @@ export default function Gravar() {
     y.setValue(est);
     pos.current = est;
     marco.current.rodando = false;
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [y, fimY]);
 
   const rolar = useCallback(() => {
@@ -166,7 +149,6 @@ export default function Gravar() {
     });
   }, [pxPorSeg, fimY, y]);
 
-  /** Modo Voz: desliza até a linha da próxima palavra a ser dita. */
   const irParaPalavra = useCallback(
     (i: number) => {
       const c = acomp.palavras[i]?.inicio ?? texto.length;
@@ -186,15 +168,12 @@ export default function Gravar() {
   const etapaRef = useRef(etapa);
   etapaRef.current = etapa;
 
-  // Mudou a velocidade com o texto andando (Automático): segue do ponto atual no novo ritmo.
   useEffect(() => {
     if (etapa !== 'gravando' || pausado || modo !== 'auto') return;
     parar();
     rolar();
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [velocidade]);
 
-  // ---- escuta ----
   const escutando = useRef(false);
   const reinicios = useRef<number[]>([]);
   const [nivel, setNivel] = useState(0);
@@ -263,7 +242,6 @@ export default function Gravar() {
     if (!escutando.current) return;
     escutando.current = false;
     if (modoRef.current !== 'voz' || etapaRef.current !== 'gravando') return;
-    // A escuta termina sozinha em pausas longas (e sempre no Android 12-): recomeça.
     const agora = Date.now();
     reinicios.current = [...reinicios.current.filter((t) => agora - t < 10000), agora];
     if (reinicios.current.length > 6) {
@@ -276,7 +254,7 @@ export default function Gravar() {
   });
 
   useSpeechRecognitionEvent('error', (e) => {
-    if (e.error === 'no-speech' || e.error === 'speech-timeout' || e.error === 'aborted') return; // o 'end' reinicia
+    if (e.error === 'no-speech' || e.error === 'speech-timeout' || e.error === 'aborted') return;
     if (e.error === 'audio-capture' || e.error === 'busy') {
       vozFalhou('O microfone está ocupado pela gravação do vídeo neste celular. Usando o modo Automático.');
     } else if (e.error === 'language-not-supported') {
@@ -320,7 +298,6 @@ export default function Gravar() {
     if (NATIVO) Haptics.selectionAsync().catch(() => {});
   }, [parar, rolar]);
 
-  // Toque pausa/retoma; arrastar volta ou avança o texto.
   const estadoGesto = useRef({ inicio: 0, moveu: false, rodava: false });
   const acoes = useRef({ alternarPausa, parar, rolar, fimY, palavraNoY, ativo: false });
   acoes.current = { alternarPausa, parar, rolar, fimY, palavraNoY, ativo: etapa === 'gravando' };
@@ -361,7 +338,6 @@ export default function Gravar() {
     }),
   ).current;
 
-  // ---- permissões ----
   useEffect(() => {
     if (permissoesOk && etapa === 'permissao') setEtapa('contagem');
   }, [permissoesOk, etapa]);
@@ -373,7 +349,6 @@ export default function Gravar() {
     await pedirPermissaoGaleria().catch(() => false);
   };
 
-  // ---- contagem 3-2-1 ----
   const vozBloqueia = modo === 'voz' && voz.estado !== 'pronto';
   useEffect(() => {
     if (etapa !== 'contagem' || !altTexto || (NATIVO && !cameraPronta) || vozBloqueia) return;
@@ -391,10 +366,8 @@ export default function Gravar() {
       }
     }, 1000);
     return () => clearInterval(t);
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [etapa, altTexto, cameraPronta, vozBloqueia]);
 
-  // ---- gravação ----
   const inicioGravacao = useRef(0);
   const comecar = () => {
     if (NATIVO) Haptics.notificationAsync(Haptics.NotificationFeedbackType.Success).catch(() => {});
@@ -413,14 +386,12 @@ export default function Gravar() {
         .catch(() => montado.current && falhar('Não consegui gravar. Feche outros apps que usam a câmera e tente de novo.'));
     }
     if (modoRef.current === 'voz') {
-      // A câmera pega o microfone primeiro; a escuta entra logo depois.
       setTimeout(() => montado.current && iniciarVoz(), NATIVO ? 500 : 0);
     } else {
       rolar();
     }
   };
 
-  // relógio, silêncio e "fora do roteiro"
   useEffect(() => {
     if (etapa !== 'gravando') return;
     const t = setInterval(() => {
@@ -440,7 +411,7 @@ export default function Gravar() {
       setEtapa('salvando');
       camera.current?.stopRecording();
     } else {
-      setEtapa('salvo'); // na web não grava: só testa o texto
+      setEtapa('salvo');
     }
   };
 
@@ -482,7 +453,6 @@ export default function Gravar() {
     setEtapa('contagem');
   };
 
-  // Saiu da tela no meio: para a escuta e a câmera (o vídeo ainda é salvo).
   useEffect(
     () => () => {
       pararEscuta();
@@ -525,7 +495,6 @@ export default function Gravar() {
         />
       )}
 
-      {/* ---- painel do roteiro ---- */}
       {mostrarTexto && (
         <View style={[s.painel, { height: altPainel, backgroundColor: `rgba(8,9,11,${aj.fundo})` }]} {...gesto.panHandlers}>
           {aj.linhaGuia && (
@@ -557,7 +526,6 @@ export default function Gravar() {
               )}
             </Text>
           </Animated.View>
-          {/* o que já passou da guia fica apagado */}
           <View pointerEvents="none" style={[s.lido, { height: guiaY - 4 }]} />
 
           {etapa !== 'contagem' && (
@@ -613,7 +581,6 @@ export default function Gravar() {
         </View>
       )}
 
-      {/* ---- permissão ---- */}
       {etapa === 'permissao' && (
         <View style={[s.centro, { paddingHorizontal: 24 }]}>
           <View style={s.caixa}>
@@ -633,7 +600,6 @@ export default function Gravar() {
         </View>
       )}
 
-      {/* ---- contagem ---- */}
       {etapa === 'contagem' && (
         <>
           <View pointerEvents="none" style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(8,9,11,0.45)' }]} />
@@ -682,7 +648,6 @@ export default function Gravar() {
         </>
       )}
 
-      {/* ---- controles ---- */}
       {etapa === 'gravando' && (
         <View style={[s.rodape, { paddingBottom: ins.bottom + 28, gap: 14 }]}>
           <View style={s.linhaControles}>
@@ -732,7 +697,6 @@ export default function Gravar() {
         </View>
       )}
 
-      {/* ---- salvo / erro ---- */}
       {(etapa === 'salvo' || etapa === 'erro') && (
         <>
           <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(8,9,11,0.6)' }]} />

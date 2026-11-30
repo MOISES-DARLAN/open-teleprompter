@@ -1,4 +1,3 @@
-/** Início: busca, pastas e roteiros recentes. */
 import { router } from 'expo-router';
 import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Text, TextInput, View } from 'react-native';

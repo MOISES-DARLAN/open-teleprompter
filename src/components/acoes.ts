@@ -1,4 +1,3 @@
-/** Ações de roteiro e pasta usadas em mais de uma tela (menus e confirmações). */
 import { router } from 'expo-router';
 import { useCallback } from 'react';
 import { useEstado } from '../lib/store';
@@ -52,7 +51,6 @@ export function useAcoesRoteiro() {
     [roteiros, dialogo, apagarRoteiro, avisar],
   );
 
-  /** Menu de "tocar e segurar" (e do ⋯ no editor). */
   const abrirMenu = useCallback(
     (roteiroId: string, opcoes?: { noEditor?: boolean }) => {
       menu({

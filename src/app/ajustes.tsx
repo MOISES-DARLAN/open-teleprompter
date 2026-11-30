@@ -1,4 +1,3 @@
-/** Ajustes do texto: padrão de todos ou só de um roteiro (?id=). */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, Switch, Text, View } from 'react-native';

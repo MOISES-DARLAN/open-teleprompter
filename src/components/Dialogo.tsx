@@ -1,7 +1,3 @@
-/**
- * Diálogos, menus de opções e avisos rápidos feitos em React
- * (o Alert do React Native não tem campo de texto no Android e não funciona na web).
- */
 import { createContext, useCallback, useContext, useEffect, useRef, useState, type ReactNode } from 'react';
 import { Animated, Modal, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
 import { C, F } from '../lib/theme';
@@ -12,7 +8,6 @@ type PedidoDialogo = {
   tipo: 'dialogo';
   titulo: string;
   mensagem?: string;
-  /** Mostra um campo de texto (ex.: nome da pasta). */
   campo?: { valor?: string; dica?: string };
   botoes: BotaoDialogo[];
 };

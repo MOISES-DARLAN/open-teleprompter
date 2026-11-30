@@ -1,4 +1,3 @@
-/** Editor do roteiro: título, pasta, texto, importar, ajustes e gravar. */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useEffect, useRef } from 'react';
 import { KeyboardAvoidingView, Platform, Pressable, StyleSheet, Text, TextInput, View } from 'react-native';
@@ -16,7 +15,6 @@ export default function Editor() {
   const { abrirMenu, escolherPasta } = useAcoesRoteiro();
   const r = roteiros.find((x) => x.id === id);
 
-  // Ao sair, um roteiro novo que ficou sem título e sem texto é descartado.
   const atual = useRef(r);
   atual.current = r;
   useEffect(

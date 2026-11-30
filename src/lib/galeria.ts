@@ -1,4 +1,3 @@
-/** Salva o vídeo gravado na galeria, no álbum do app. */
 import { Album, Asset, requestPermissionsAsync } from 'expo-media-library';
 
 export const ALBUM = 'Open Teleprompter';

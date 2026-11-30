@@ -1,4 +1,3 @@
-/** Pasta: roteiros de uma pasta (ou de "Sem pasta", id = "sem"). */
 import { router, useLocalSearchParams } from 'expo-router';
 import { useMemo } from 'react';
 import { ScrollView, StyleSheet, Text, View } from 'react-native';

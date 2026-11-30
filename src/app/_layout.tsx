@@ -21,7 +21,6 @@ export default function RootLayout() {
 
 function Navegacao() {
   const { pronto } = useEstado();
-  // Só mostra as telas depois de ler os roteiros salvos.
   if (!pronto) return <View style={{ flex: 1, backgroundColor: C.bg }} />;
   return (
     <>

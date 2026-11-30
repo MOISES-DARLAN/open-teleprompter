@@ -1,4 +1,3 @@
-// Testes da lógica de acompanhar a fala. Rodar: node --test testes/
 import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { Acompanhador, chaveDe, tokenizar } from '../src/lib/acompanhar.ts';
@@ -9,7 +8,6 @@ const ROTEIRO =
   'Funciona assim. Primeiro, você coloca a renda da casa. Depois, divide em metas: 50% pro essencial, 30% pro que é seu, 20% pro futuro. ' +
   'E o mais legal é que cada pessoa da família vê a mesma coisa.';
 
-/** Simula o reconhecimento mandando a frase aos poucos (parciais), como no celular. */
 function falar(a: Acompanhador, frase: string) {
   const ps = frase.split(' ');
   let r = { posicao: a.posicao, casou: false };

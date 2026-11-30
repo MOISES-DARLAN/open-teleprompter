@@ -1,4 +1,3 @@
-/** Preparar a voz offline: confere o suporte e baixa o pacote de português do Android. */
 import { router } from 'expo-router';
 import { useState } from 'react';
 import { ActivityIndicator, ScrollView, StyleSheet, Text, View } from 'react-native';

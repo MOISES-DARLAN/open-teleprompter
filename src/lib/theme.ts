@@ -1,4 +1,3 @@
-/** Cores e fontes do Open Teleprompter (design aprovado no Ciclo 1). */
 export const C = {
   bg: '#0F1013',
   bgFundo: '#08090B',
@@ -32,5 +31,4 @@ export const F = {
   titulo: 'SpaceGrotesk_700Bold',
 } as const;
 
-/** Cores das pastas, usadas em rodízio. */
 export const CORES_PASTA = ['#6AA8FF', '#FF8A7A', '#5BD69A', '#C79BFF', '#FFC94A'] as const;

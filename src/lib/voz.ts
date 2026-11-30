@@ -1,8 +1,3 @@
-/**
- * Reconhecimento de voz offline (expo-speech-recognition).
- * Nada sai do celular: `requiresOnDeviceRecognition` é sempre ligado no Android/iOS.
- * No navegador (só para testar o app) usa o reconhecimento do próprio navegador.
- */
 import { ExpoSpeechRecognitionModule } from 'expo-speech-recognition';
 import { useFocusEffect } from 'expo-router';
 import { useCallback, useEffect, useState } from 'react';
@@ -15,7 +10,6 @@ export type EstadoVoz = 'verificando' | 'pronto' | 'sem-pacote' | 'indisponivel'
 
 const ehPortugues = (l: string) => l.replace('_', '-').toLowerCase().startsWith('pt-br');
 
-/** Confere se dá para reconhecer português offline neste aparelho. */
 export async function verificarVoz(): Promise<EstadoVoz> {
   try {
     if (WEB) return ExpoSpeechRecognitionModule.isRecognitionAvailable() ? 'pronto' : 'indisponivel';
@@ -24,7 +18,6 @@ export async function verificarVoz(): Promise<EstadoVoz> {
     if (Platform.OS !== 'android') return 'pronto';
     const { installedLocales, locales } = await ExpoSpeechRecognitionModule.getSupportedLocales({});
     if (installedLocales.some(ehPortugues)) return 'pronto';
-    // Android 12 ou menos não informa os idiomas: tenta mesmo assim.
     if (!locales.length && !installedLocales.length) return 'pronto';
     return 'sem-pacote';
   } catch {
@@ -39,7 +32,6 @@ export function useVozOffline() {
   }, []);
   useEffect(() => {
     verificar();
-    // Voltou do download do Android (ou de outra tela): confere de novo.
     const sub = AppState.addEventListener('change', (s) => s === 'active' && verificar());
     return () => sub.remove();
   }, [verificar]);
@@ -49,7 +41,6 @@ export function useVozOffline() {
     }, [verificar]),
   );
 
-  /** Abre o download do pacote de português do Android. */
   const baixar = useCallback(async (): Promise<string> => {
     const r = await ExpoSpeechRecognitionModule.androidTriggerOfflineModelDownload({ locale: IDIOMA });
     if (r.status === 'download_success') setEstado('pronto');
@@ -74,7 +65,6 @@ export function comecarEscuta(): void {
     requiresOnDeviceRecognition: !WEB,
     volumeChangeEventOptions: { enabled: true, intervalMillis: 150 },
     androidIntentOptions: {
-      // Não encerra a escuta a cada pausa curta.
       EXTRA_SPEECH_INPUT_COMPLETE_SILENCE_LENGTH_MILLIS: 8000,
       EXTRA_SPEECH_INPUT_POSSIBLY_COMPLETE_SILENCE_LENGTH_MILLIS: 8000,
     },
@@ -85,6 +75,5 @@ export function pararEscuta(): void {
   try {
     ExpoSpeechRecognitionModule.abort();
   } catch {
-    // já parada
   }
 }

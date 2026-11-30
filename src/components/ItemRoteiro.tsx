@@ -6,7 +6,6 @@ import { C, F } from '../lib/theme';
 import { useAcoesRoteiro } from './acoes';
 import { Icone } from './ui';
 
-/** Linha simples (Início: recentes e busca). */
 export function LinhaRoteiro({ r, ultimo }: { r: Roteiro; ultimo?: boolean }) {
   const { pastas, ajustesDe } = useEstado();
   const { abrirMenu } = useAcoesRoteiro();
@@ -29,7 +28,6 @@ export function LinhaRoteiro({ r, ultimo }: { r: Roteiro; ultimo?: boolean }) {
   );
 }
 
-/** Cartão com prévia do texto (tela da Pasta). */
 export function CartaoRoteiro({ r }: { r: Roteiro }) {
   const { ajustesDe } = useEstado();
   const { abrirMenu } = useAcoesRoteiro();

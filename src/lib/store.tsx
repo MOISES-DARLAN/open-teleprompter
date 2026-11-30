@@ -1,29 +1,19 @@
-/**
- * Estado do Open Teleprompter: pastas, roteiros e ajustes de texto.
- * Fica só no aparelho (AsyncStorage, chave CHAVE).
- */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CORES_PASTA } from './theme';
 
 const CHAVE = 'openteleprompter:v1';
-/** Chave usada quando o app ainda se chamava "Deixa"; lida uma vez para não perder roteiros. */
 const CHAVE_ANTIGA = 'deixa:v1';
 
 export type ModoTexto = 'voz' | 'auto';
 
 export type Ajustes = {
-  /** Tamanho da letra na gravação, em px. */
   fonte: number;
-  /** 0 = estreita, 1 = média, 2 = larga. */
   margem: 0 | 1 | 2;
-  /** 1 a 10. */
   velocidade: number;
-  /** Opacidade do fundo atrás do texto (0.2 a 0.95). */
   fundo: number;
   linhaGuia: boolean;
   espelhar: boolean;
-  /** Como o texto anda ao gravar: segue a voz ou rola sozinho. */
   modo: ModoTexto;
 };
 
@@ -33,11 +23,9 @@ export type Roteiro = {
   id: string;
   titulo: string;
   texto: string;
-  /** null = "Sem pasta". */
   pastaId: string | null;
   criadoEm: number;
   atualizadoEm: number;
-  /** Ajustes só deste roteiro; null = usa o padrão. */
   ajustes: Ajustes | null;
 };
 
@@ -61,7 +49,6 @@ type Acoes = {
   padrao: Ajustes;
   criarPasta: (nome: string) => string;
   renomearPasta: (id: string, nome: string) => void;
-  /** apagarRoteiros = false move os roteiros para "Sem pasta". */
   apagarPasta: (id: string, apagarRoteiros: boolean) => void;
   criarRoteiro: (pastaId: string | null, parcial?: Partial<Roteiro>) => string;
   atualizarRoteiro: (id: string, mudanca: Partial<Omit<Roteiro, 'id'>>) => void;
@@ -97,7 +84,6 @@ export function ProvedorEstado({ children }: { children: ReactNode }) {
       });
   }, []);
 
-  // Salva um pouco depois da última mudança (digitação não grava a cada letra).
   useEffect(() => {
     if (!carregou.current) return;
     const t = setTimeout(() => {

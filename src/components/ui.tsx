@@ -1,4 +1,3 @@
-/** Peças de interface reaproveitadas pelas telas. */
 import { Feather } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useRef, useState, type ComponentProps, type ReactNode } from 'react';
@@ -12,7 +11,6 @@ export function Icone({ nome, tamanho = 22, cor = C.texto }: { nome: NomeIcone; 
   return <Feather name={nome} size={tamanho} color={cor} />;
 }
 
-/** Botão redondo só com ícone (44×44). */
 export function BotaoIcone({
   icone, rotulo, onPress, fundo = false, cor = C.texto, estilo,
 }: { icone: NomeIcone; rotulo: string; onPress: () => void; fundo?: boolean; cor?: string; estilo?: StyleProp<ViewStyle> }) {
@@ -29,7 +27,6 @@ export function BotaoIcone({
   );
 }
 
-/** Topo com botão de voltar e espaço para ações à direita. */
 export function Cabecalho({ direita, voltar = () => router.back() }: { direita?: ReactNode; voltar?: () => void }) {
   const ins = useSafeAreaInsets();
   return (
@@ -68,7 +65,6 @@ export function TituloSecao({ children }: { children: ReactNode }) {
   return <Text style={s.secao}>{children}</Text>;
 }
 
-/** Controle deslizante simples (o React Native não traz um pronto). */
 export function Deslizador({
   valor, min, max, passo = 1, onChange, rotulo,
 }: { valor: number; min: number; max: number; passo?: number; onChange: (v: number) => void; rotulo: string }) {
@@ -93,7 +89,6 @@ export function Deslizador({
       onMoveShouldSetPanResponder: () => true,
       onPanResponderTerminationRequest: () => false,
       onPanResponderGrant: (e) => {
-        // Guarda onde o trilho começa na tela; locationX muda de referência ao arrastar.
         inicio.current = e.nativeEvent.pageX - e.nativeEvent.locationX;
         cfg.current.onChange(deX(e.nativeEvent.locationX));
       },
