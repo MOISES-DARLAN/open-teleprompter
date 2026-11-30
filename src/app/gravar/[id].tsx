@@ -346,11 +346,11 @@ export default function Gravar() {
             <Icone nome="video" tamanho={32} cor={C.destaque} />
             <Text style={s.caixaTitulo}>Câmera e microfone</Text>
             <Text style={s.caixaTexto}>
-              Para gravar, o Deixa precisa usar a câmera e o microfone, e salvar o vídeo na galeria (álbum {ALBUM}).
+              Para gravar, o Open Teleprompter precisa usar a câmera e o microfone, e salvar o vídeo na galeria (álbum {ALBUM}).
             </Text>
             {(permCam && !permCam.canAskAgain && !permCam.granted) || (permMic && !permMic.canAskAgain && !permMic.granted) ? (
               <Text style={[s.caixaTexto, { color: C.perigo }]}>
-                A permissão foi negada antes. Libere nas configurações do celular: Apps › Deixa › Permissões.
+                A permissão foi negada antes. Libere nas configurações do celular: Apps › Open Teleprompter › Permissões.
               </Text>
             ) : null}
             <Botao texto="Permitir" onPress={pedirPermissoes} estilo={{ alignSelf: 'stretch' }} />

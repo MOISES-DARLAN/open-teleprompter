@@ -1,11 +1,11 @@
-# Deixa — Teste no celular (Ciclo 1)
+# Open Teleprompter — Teste no celular (Ciclo 1)
 
 > Fase atual: **Teste** do Ciclo 1. Marque ✅ / ❌ e anote o que estranhou.
 
 ## Como abrir
 1. No celular, instale o **Expo Go** (Play Store).
 2. Celular e computador na **mesma rede Wi-Fi**.
-3. Abra o Expo Go → "Scan QR code" → aponte para o QR que aparece no terminal "Deixa celular".
+3. Abra o Expo Go → "Scan QR code" → aponte para o QR que aparece no terminal do Expo.
 
 ## Roteiro de teste
 
@@ -31,7 +31,7 @@
 - [ ] C5. Arrastar o texto para baixo volta trechos.
 - [ ] C6. − / + muda a velocidade na hora.
 - [ ] C7. A tela não apaga durante a gravação.
-- [ ] C8. Parar → "Vídeo salvo". Abrir a galeria: álbum **Deixa** com o vídeo.
+- [ ] C8. Parar → "Vídeo salvo". Abrir a galeria: álbum **Open Teleprompter** com o vídeo.
 - [ ] C9. O vídeo tem **som** e está **vertical**; o texto **não** aparece no vídeo.
 - [ ] C10. O vídeo ficou espelhado (letras de uma camiseta ao contrário)? Anotar.
 - [ ] C11. "Gravar de novo" funciona e grava um segundo vídeo.

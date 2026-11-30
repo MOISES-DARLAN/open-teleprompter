@@ -1,12 +1,14 @@
 /**
- * Estado do Deixa: pastas, roteiros e ajustes de texto.
+ * Estado do Open Teleprompter: pastas, roteiros e ajustes de texto.
  * Fica só no aparelho (AsyncStorage, chave CHAVE).
  */
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import { CORES_PASTA } from './theme';
 
-const CHAVE = 'deixa:v1';
+const CHAVE = 'openteleprompter:v1';
+/** Chave usada quando o app ainda se chamava "Deixa"; lida uma vez para não perder roteiros. */
+const CHAVE_ANTIGA = 'deixa:v1';
 
 export type Ajustes = {
   /** Tamanho da letra na gravação, em px. */
@@ -74,6 +76,7 @@ export function ProvedorEstado({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     AsyncStorage.getItem(CHAVE)
+      .then(async (bruto) => bruto ?? (await AsyncStorage.getItem(CHAVE_ANTIGA)))
       .then((bruto) => {
         if (!bruto) return;
         const d = JSON.parse(bruto) as Partial<Dados>;

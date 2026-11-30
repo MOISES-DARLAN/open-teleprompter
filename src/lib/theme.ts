@@ -1,4 +1,4 @@
-/** Cores e fontes do Deixa (design aprovado no Ciclo 1). */
+/** Cores e fontes do Open Teleprompter (design aprovado no Ciclo 1). */
 export const C = {
   bg: '#0F1013',
   bgFundo: '#08090B',

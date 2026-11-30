@@ -1,5 +1,5 @@
 {
-  "name": "app-teleprompter",
+  "name": "open-teleprompter",
   "version": "1.0.0",
   "main": "expo-router/entry",
   "private": true,
@@ -37,5 +37,6 @@
   "devDependencies": {
     "@types/react": "~19.3.0",
     "typescript": "~6.0.3"
-  }
+  },
+  "license": "MIT"
 }

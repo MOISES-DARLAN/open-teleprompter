@@ -1,18 +1,18 @@
 {
   "expo": {
-    "name": "Deixa",
+    "name": "Open Teleprompter",
     "slug": "app-teleprompter",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/icon.png",
     "userInterfaceStyle": "dark",
     "backgroundColor": "#0F1013",
-    "scheme": "deixa",
+    "scheme": "openteleprompter",
     "ios": {
       "supportsTablet": false
     },
     "android": {
-      "package": "com.deixa.teleprompter",
+      "package": "io.github.moisesdarlan.openteleprompter",
       "versionCode": 1,
       "predictiveBackGestureEnabled": false,
       "adaptiveIcon": {
@@ -38,16 +38,16 @@
       [
         "expo-camera",
         {
-          "cameraPermission": "O Deixa usa a câmera para gravar você enquanto o roteiro passa na tela.",
-          "microphonePermission": "O Deixa usa o microfone para gravar a sua voz junto com o vídeo.",
+          "cameraPermission": "O Open Teleprompter usa a câmera para gravar você enquanto o roteiro passa na tela.",
+          "microphonePermission": "O Open Teleprompter usa o microfone para gravar a sua voz junto com o vídeo.",
           "recordAudioAndroid": true
         }
       ],
       [
         "expo-media-library",
         {
-          "photosPermission": "O Deixa salva os vídeos gravados na sua galeria.",
-          "savePhotosPermission": "O Deixa salva os vídeos gravados na sua galeria.",
+          "photosPermission": "O Open Teleprompter salva os vídeos gravados na sua galeria.",
+          "savePhotosPermission": "O Open Teleprompter salva os vídeos gravados na sua galeria.",
           "granularPermissions": [
             "video"
           ]

@@ -32,7 +32,7 @@ export default function Inicio() {
       <ScrollView contentContainerStyle={{ paddingTop: ins.top + 24, paddingBottom: 120 }} keyboardShouldPersistTaps="handled">
         <View style={s.topo}>
           <View style={{ gap: 4 }}>
-            <Text style={s.marca}>DEIXA</Text>
+            <Text style={s.marca}>OPEN TELEPROMPTER</Text>
             <Text style={s.h1} accessibilityRole="header">Seus roteiros</Text>
           </View>
           <BotaoIcone icone="sliders" rotulo="Ajustes do texto" fundo onPress={() => router.push('/ajustes')} />

@@ -1,7 +1,7 @@
 # Teleprompter — Planejamento (Ciclo 1)
 
 > Fase atual: **Planejamento** do Ciclo 1. Próximas: Design → Desenvolvimento → Teste.
-> Nome do app: provisório ("Teleprompter"). Sugestões para escolher no Design: **Deixa**, **Fala Aí**, **Roteirô**.
+> Nome do app: **Open Teleprompter** (código aberto). No começo se chamou "Deixa".
 
 ## 1. Objetivo
 App de celular que grava a pessoa com a câmera frontal enquanto o roteiro passa na tela, guarda os roteiros e organiza em pastas. Os vídeos vão para a galeria, prontos para editar no CapCut.
@@ -9,7 +9,7 @@ App de celular que grava a pessoa com a câmera frontal enquanto o roteiro passa
 ## 2. Decisões já tomadas
 | Tema | Decisão |
 |---|---|
-| Tecnologia | Expo (mesmo esquema do Repartir): Expo Router, teste pelo Expo Go, APK pelo EAS |
+| Tecnologia | Expo: Expo Router, teste pelo Expo Go, APK pelo EAS |
 | Rolagem | Automática com velocidade ajustável; pausar/retomar tocando na tela |
 | Vídeos | Salvos na galeria, num álbum próprio do app |
 | Dados | Roteiros e pastas só no aparelho (AsyncStorage) |
@@ -76,4 +76,4 @@ App de celular que grava a pessoa com a câmera frontal enquanto o roteiro passa
 - Câmera frontal grava espelhada em alguns aparelhos — conferir no teste.
 
 ## 8. Entregável desta fase
-Este documento. Ao aprovar, seguimos para o **Design** (telas num canvas, como no Repartir).
+Este documento. Ao aprovar, seguimos para o **Design** (telas num canvas).

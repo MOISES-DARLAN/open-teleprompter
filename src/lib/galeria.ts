@@ -1,7 +1,7 @@
 /** Salva o vídeo gravado na galeria, no álbum do app. */
 import { Album, Asset, requestPermissionsAsync } from 'expo-media-library';
 
-export const ALBUM = 'Deixa';
+export const ALBUM = 'Open Teleprompter';
 
 export async function pedirPermissaoGaleria(): Promise<boolean> {
   const r = await requestPermissionsAsync(true, ['video']);
