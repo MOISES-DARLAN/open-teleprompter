@@ -10,6 +10,8 @@ const CHAVE = 'openteleprompter:v1';
 /** Chave usada quando o app ainda se chamava "Deixa"; lida uma vez para não perder roteiros. */
 const CHAVE_ANTIGA = 'deixa:v1';
 
+export type ModoTexto = 'voz' | 'auto';
+
 export type Ajustes = {
   /** Tamanho da letra na gravação, em px. */
   fonte: number;
@@ -21,6 +23,8 @@ export type Ajustes = {
   fundo: number;
   linhaGuia: boolean;
   espelhar: boolean;
+  /** Como o texto anda ao gravar: segue a voz ou rola sozinho. */
+  modo: ModoTexto;
 };
 
 export type Pasta = { id: string; nome: string; cor: string; criadaEm: number };
@@ -40,7 +44,7 @@ export type Roteiro = {
 type Dados = { pastas: Pasta[]; roteiros: Roteiro[]; padrao: Ajustes };
 
 export const AJUSTES_INICIAIS: Ajustes = {
-  fonte: 26, margem: 1, velocidade: 4, fundo: 0.6, linhaGuia: true, espelhar: false,
+  fonte: 26, margem: 1, velocidade: 4, fundo: 0.6, linhaGuia: true, espelhar: false, modo: 'voz',
 };
 
 export const MARGEM_PX = [12, 28, 56] as const;
@@ -162,7 +166,7 @@ export function ProvedorEstado({ children }: { children: ReactNode }) {
   const ajustesDe = useCallback(
     (roteiroId?: string | null) => {
       const r = roteiroId ? dados.roteiros.find((x) => x.id === roteiroId) : undefined;
-      return r?.ajustes ?? dados.padrao;
+      return { ...AJUSTES_INICIAIS, ...(r?.ajustes ?? dados.padrao) };
     },
     [dados.roteiros, dados.padrao],
   );
