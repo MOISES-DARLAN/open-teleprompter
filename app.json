@@ -1,0 +1,51 @@
+{
+  "expo": {
+    "name": "Deixa",
+    "slug": "app-teleprompter",
+    "version": "1.0.0",
+    "orientation": "portrait",
+    "icon": "./assets/icon.png",
+    "userInterfaceStyle": "dark",
+    "backgroundColor": "#0F1013",
+    "scheme": "deixa",
+    "ios": {
+      "supportsTablet": false
+    },
+    "android": {
+      "package": "com.deixa.teleprompter",
+      "versionCode": 1,
+      "predictiveBackGestureEnabled": false,
+      "adaptiveIcon": {
+        "backgroundColor": "#0F1013",
+        "foregroundImage": "./assets/android-icon-foreground.png",
+        "backgroundImage": "./assets/android-icon-background.png",
+        "monochromeImage": "./assets/android-icon-monochrome.png"
+      }
+    },
+    "web": {
+      "favicon": "./assets/favicon.png"
+    },
+    "plugins": [
+      "expo-router",
+      [
+        "expo-camera",
+        {
+          "cameraPermission": "O Deixa usa a câmera para gravar você enquanto o roteiro passa na tela.",
+          "microphonePermission": "O Deixa usa o microfone para gravar a sua voz junto com o vídeo.",
+          "recordAudioAndroid": true
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "O Deixa salva os vídeos gravados na sua galeria.",
+          "savePhotosPermission": "O Deixa salva os vídeos gravados na sua galeria.",
+          "granularPermissions": ["video"]
+        }
+      ]
+    ],
+    "extra": {
+      "router": {}
+    }
+  }
+}
