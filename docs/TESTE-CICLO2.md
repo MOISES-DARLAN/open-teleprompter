@@ -32,4 +32,5 @@ O modo Voz **não roda no Expo Go**. Use o APK de desenvolvimento:
 - [ ] C5. Modo avião ligado: o modo Voz continua funcionando (prova de que é offline).
 
 ## Resultados
-(anotar aqui)
+- 2026-11-30 — Android, APK preview 1.1.0 (versionCode 2): **tudo certo** segundo o teste da pessoa. Modo Voz acompanhando a fala e vídeo salvo normalmente; nenhum aviso de microfone ocupado, então o plano B (juntar áudio e vídeo) não foi necessário.
+- Fase de Teste do Ciclo 2 concluída.
